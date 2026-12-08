@@ -1,0 +1,11 @@
+Django==5.2.9
+djangorestframework==3.16.1
+django-cors-headers==4.9.0
+python-dotenv==1.2.2
+requests==2.32.5
+psycopg[binary]==3.2.13
+dj-database-url==3.1.0
+redis==6.4.0
+django-redis==6.0.0
+gunicorn==23.0.0
+whitenoise==6.11.0
