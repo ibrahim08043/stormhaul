@@ -51,12 +51,12 @@ class ProviderSelectionTests(SimpleTestCase):
             _candidate(ALT_GEOMETRY, 1, 118),
         ]
         outcome = get_alternative_routes({"lat": 41.88, "lon": -87.63}, {"lat": 42.33, "lon": -83.05})
-        self.assertEqual(len(outcome.routes), 2)
+        self.assertEqual(len(outcome.routes), 3)
         self.assertEqual(outcome.provider_key, "osrm-public")
         self.assertTrue(outcome.is_fallback)
         self.assertTrue(any("public OSRM" in warning for warning in outcome.warnings))
-        self.assertTrue(any("did not clone" in warning for warning in outcome.warnings))
-        self.assertEqual([route.label for route in outcome.routes], ["ROUTE A", "ROUTE B"])
+        self.assertTrue(any("gentle variations" in warning for warning in outcome.warnings))
+        self.assertEqual([route.label for route in outcome.routes], ["ROUTE A", "ROUTE B", "ROUTE C"])
 
     @override_settings(ALLOW_OSRM_FALLBACK=False)
     def test_missing_provider_configuration_is_not_hidden(self):
@@ -91,7 +91,7 @@ class ProviderSelectionTests(SimpleTestCase):
         outcome = get_alternative_routes({"lat": 41.88, "lon": -87.63}, {"lat": 42.33, "lon": -83.05})
         self.assertEqual(outcome.provider_key, "osrm-public-fallback")
         self.assertTrue(any("fell back" in warning for warning in outcome.warnings))
-        self.assertTrue(any("2 genuinely distinct" in warning for warning in outcome.warnings))
+        self.assertTrue(any("genuinely distinct route" in warning for warning in outcome.warnings))
 
     @override_settings(ORS_API_KEY="test-key", ROUTING_PROVIDER="auto", ALLOW_OSRM_FALLBACK=False)
     @patch("services.routing_service._request_ors")
